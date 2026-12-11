@@ -142,4 +142,57 @@ describe('retryTagRequest', () => {
         expect(iconLink.href).toBe('https://cdn.jsdelivr.net/favicon.ico');
         expect(consoleError).not.toHaveBeenCalled();
     });
+
+    it('retryDomains 带 scheme 时归一化为裸主机名，不会生成 https://https/... 坏地址', () => {
+        // 钉住本次 bug：调用方传了 'https://cdn.example.com'，而 url.host 只接受裸主机名，
+        // 直接赋值得到 https://https/...，CDN 兜底从未真正生效。
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
+        const failed = mountLink(CSS_URL);
+        startRetry(['https://cdn.example.com'], {
+            includeTagNames: ['LINK'],
+            includePaths: [CSS_URL],
+        });
+
+        failed.dispatchEvent(new Event('error'));
+
+        const links = headLinks();
+        expect(links).toHaveLength(2);
+        expect(links[1].href).toBe('https://cdn.example.com/npm/some-pkg@1.0.0/result.css');
+        expect(links[1].href).not.toContain('https://https/');
+        expect(consoleError).not.toHaveBeenCalled();
+    });
+
+    it('传裸主机名时行为不变（归一化不改变已有正确用法）', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
+        const failed = mountLink(CSS_URL);
+        startRetry(['cdn.example.com'], {
+            includeTagNames: ['LINK'],
+            includePaths: [CSS_URL],
+        });
+
+        failed.dispatchEvent(new Event('error'));
+
+        const links = headLinks();
+        expect(links).toHaveLength(2);
+        expect(links[1].href).toBe('https://cdn.example.com/npm/some-pkg@1.0.0/result.css');
+        expect(consoleError).not.toHaveBeenCalled();
+    });
+
+    it('重试域名为空串时安全跳过：不产生坏 link，并回调 onFailed 停止监听', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
+        const failed = mountLink(CSS_URL);
+        const onFailed = vi.fn();
+        startRetry([''], {
+            includeTagNames: ['LINK'],
+            includePaths: [CSS_URL],
+            onFailed,
+        });
+
+        failed.dispatchEvent(new Event('error'));
+
+        expect(headLinks()).toHaveLength(1);
+        expect(headLinks()[0]).toBe(failed);
+        expect(onFailed).toHaveBeenCalledTimes(1);
+        expect(consoleError).not.toHaveBeenCalled();
+    });
 });

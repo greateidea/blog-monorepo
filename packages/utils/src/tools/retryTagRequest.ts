@@ -26,6 +26,27 @@ export function retryTagRequest(
         filter = () => true,
     } = options
 
+    // 把重试域名归一化成裸主机名（host[:port]）。
+    // URL.host 只接受裸主机名：传 "https://cdn.example.com" 会得到 "https://https/..." 这种坏地址。
+    // ⚠️ 本函数会被 serializeScript 序列化进内联脚本，必须自包含：
+    // 只引用自身局部变量和字面量，不要引用模块级常量或外部 helper，否则压缩改名后会 ReferenceError。
+    function toHost(domain: string) {
+        const raw = String(domain ?? '').trim()
+        if (!raw) return ''
+        const hasScheme = raw.indexOf('://') !== -1
+        try {
+            const parsed = new URL(hasScheme ? raw : 'https://' + raw)
+            // 裸主机名输入不接受夹带路径/查询（如 "cdn.example.com/foo"），避免误当成 host
+            if (!hasScheme && parsed.pathname !== '/') {
+                throw new Error('not a bare host')
+            }
+            return parsed.host // host 自带端口，不含 scheme / path
+        } catch {
+            console.warn('[retryTagRequest] 非法重试域名，已跳过:', domain)
+            return ''
+        }
+    }
+
     function retryNocorsRequest(e: Event) {
         if (!e || !e.target) return
 
@@ -51,8 +72,9 @@ export function retryTagRequest(
             }
 
             const retryDomain = retryDomains[retryPathToIndex[path]]
-            if (retryDomain) {
-                url.host = retryDomain
+            const retryHost = toHost(retryDomain)
+            if (retryHost) {
+                url.host = retryHost
                 const isLink = target.tagName === 'LINK'
                 const elem = document.createElement(isLink ? 'link' : 'script')
                 if (isLink) {
@@ -72,6 +94,7 @@ export function retryTagRequest(
                 }
                 retryPathToIndex[path]++
             } else {
+                // 域名用尽或非法（空值/无法归一化）时停止重试，绝不构造坏 URL
                 window.removeEventListener('error', retryNocorsRequest)
                 onFailed()
             }
