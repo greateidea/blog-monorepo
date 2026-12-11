@@ -21,8 +21,8 @@ export const sideBarData = [
     dateStr: "MAY 9, 2025",
     ogDescription: "Podman is a container management tool",
     ogTitle: "What is podman",
-    ogUrl: import.meta.env.DEV ? "http://localhost:5173/podman" : "https://blog.hiou.top/podman",
-    href: "hiou.top/podman/index.html",
+    ogUrl: import.meta.env.DEV ? "http://localhost:5173/podman" : "https://blog.cybernerve.cn/podman",
+    href: "/podman",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 96.9%, transparent 100%)" },
     headerDes: ["The sky was clear.", "&amp; the sun was shining.", "MAY 9, 2025"],
   },
@@ -35,8 +35,8 @@ export const sideBarData = [
     ogTitle: "Start The Podman Container",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/podman-start"
-      : "https://blog.hiou.top/podman-start",
-    href: "hiou.top/podman-start/index.html",
+      : "https://blog.cybernerve.cn/podman-start",
+    href: "/podman-start",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.9%, transparent 100%)" },
     headerDes: [
       "The weather is getting cooler.",
@@ -53,8 +53,8 @@ export const sideBarData = [
     ogTitle: "Service persistence of podman",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/podman-persistence"
-      : "https://blog.hiou.top/podman-persistence",
-    href: "hiou.top/podman-persistence/index.html",
+      : "https://blog.cybernerve.cn/podman-persistence",
+    href: "/podman-persistence",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.6%, transparent 100%)" },
     headerDes: [
       "The heater is turned on.",
@@ -69,8 +69,8 @@ export const sideBarData = [
     ogDescription: "Optimization analysis of Vite document official website",
     metaDescription: "Optimization analysis of Vite document official website",
     ogTitle: "Optimization analysis of Vite document official website",
-    ogUrl: import.meta.env.DEV ? "http://localhost:5173/vite-op" : "https://blog.hiou.top/vite-op",
-    href: "hiou.top/vite-op/index.html",
+    ogUrl: import.meta.env.DEV ? "http://localhost:5173/vite-op" : "https://blog.cybernerve.cn/vite-op",
+    href: "/vite-op",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.1%, transparent 100%)" },
     headerDes: ["Suitable temperature.", "&amp; The food is delicious.", "November 10, 2025"],
   },
@@ -83,8 +83,8 @@ export const sideBarData = [
     ogTitle: "The Basic Implementation of $state of svelte in React",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/dollar-state"
-      : "https://blog.hiou.top/dollar-state",
-    href: "hiou.top/dollar-state/index.html",
+      : "https://blog.cybernerve.cn/dollar-state",
+    href: "/dollar-state",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.1%, transparent 100%)" },
     headerDes: ["Warm coffee.", "&amp; The cat flipping its belly.", "November 14, 2025"],
   },
@@ -97,8 +97,8 @@ export const sideBarData = [
     ogTitle: "The Basic Implementation of $effect of svelte in React",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/dollar-effect"
-      : "https://blog.hiou.top/dollar-effect",
-    href: "hiou.top/dollar-effect/index.html",
+      : "https://blog.cybernerve.cn/dollar-effect",
+    href: "/dollar-effect",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.1%, transparent 100%)" },
     headerDes: [
       "The setting sun shines golden light.",
@@ -115,8 +115,8 @@ export const sideBarData = [
     ogTitle: "The Basic Implementation of $derived of svelte in React",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/dollar-derived"
-      : "https://blog.hiou.top/dollar-derived",
-    href: "hiou.top/dollar-derived/index.html",
+      : "https://blog.cybernerve.cn/dollar-derived",
+    href: "/dollar-derived",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "People lie on the lawn in the sun.",
@@ -133,8 +133,8 @@ export const sideBarData = [
     ogTitle: "Svelte's version checking and updating mechanism",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/svelte-checkversion"
-      : "https://blog.hiou.top/svelte-checkversion",
-    href: "hiou.top/svelte-checkversion/index.html",
+      : "https://blog.cybernerve.cn/svelte-checkversion",
+    href: "/svelte-checkversion",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -151,8 +151,8 @@ export const sideBarData = [
     ogTitle: "Svelte basic rendering process",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/svelte-base-render"
-      : "https://blog.hiou.top/svelte-base-render",
-    href: "hiou.top/svelte-base-render/index.html",
+      : "https://blog.cybernerve.cn/svelte-base-render",
+    href: "/svelte-base-render",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -169,8 +169,8 @@ export const sideBarData = [
     ogTitle: "SVELTE source code analysis: how to create an effect",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/svelte-code-effect"
-      : "https://blog.hiou.top/svelte-code-effect",
-    href: "hiou.top/svelte-code-effect/index.html",
+      : "https://blog.cybernerve.cn/svelte-code-effect",
+    href: "/svelte-code-effect",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -187,8 +187,8 @@ export const sideBarData = [
     ogTitle: "SVELTE source code analysis: array rendering and DIFF algorithm",
     ogUrl: import.meta.env.DEV
       ? "http://localhost:5173/svelte-code-array"
-      : "https://blog.hiou.top/svelte-code-array",
-    href: "hiou.top/svelte-code-array/index.html",
+      : "https://blog.cybernerve.cn/svelte-code-array",
+    href: "/svelte-code-array",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.5%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -196,7 +196,7 @@ export const sideBarData = [
       "November 25, 2025",
     ],
   },
-  // { code: "podman-secret", des: '使用podman的secret', href: "hiou.top/podman-secret/index.html" },
+  // { code: "podman-secret", des: '使用podman的secret', href: "/podman-secret" },
 ];
 
 const Tip = lazy(() => import("../Tip"));

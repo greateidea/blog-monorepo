@@ -13,7 +13,7 @@ import { renderPreloadLink, getInitialData } from './utils-ssg'
 import { retryTagRequest, serializeScript } from '@blog/utils'
 // import themeCss from './th.css?raw'
 
-const origin = "https://api.hiou.top"
+const origin = "https://blog.cybernerve.cn"
 
 type Manifest = Record<string, {
   file?: string,
@@ -116,84 +116,84 @@ const urlMapToRouteData = {
     title: '什么是podman',
     metaDescription: 'What is podman',
     ogTitle: 'What is podman',
-    ogUrl: 'https://blog.hiou.top',
+    ogUrl: 'https://blog.cybernerve.cn',
     ogDescription: 'Podman is a container management tool',
   },
   '/podman': {
     title: '什么是podman',
     metaDescription: 'What is podman',
     ogTitle: 'What is podman',
-    ogUrl: 'https://blog.hiou.top',
+    ogUrl: 'https://blog.cybernerve.cn',
     ogDescription: 'Podman is a container management tool',
   },
   '/podman-start': {
     title: '使用Podman命令创建和启动容器',
     metaDescription: 'Start the Podman container with the command',
     ogTitle: 'Start The Podman Container',
-    ogUrl: 'https://blog.hiou.top/podman-start',
+    ogUrl: 'https://blog.cybernerve.cn/podman-start',
     ogDescription: 'Start the Podman container with the command',
   },
   '/podman-persistence': {
     title: 'Podman的服务持久化',
     metaDescription: 'Service persistence of podman',
     ogTitle: 'Service persistence of podman',
-    ogUrl: 'https://blog.hiou.top/podman-persistence',
+    ogUrl: 'https://blog.cybernerve.cn/podman-persistence',
     ogDescription: 'Service persistence of podman',
   },
   '/vite-po': {
     title: 'Vite 文档官网优化分析',
     metaDescription: 'Optimization analysis of Vite document official website',
     ogTitle: 'Optimization analysis of Vite document official website',
-    ogUrl: 'https://blog.hiou.top/vite-po',
+    ogUrl: 'https://blog.cybernerve.cn/vite-po',
     ogDescription: 'Optimization analysis of Vite document official website',
   },
   '/dollar-state': {
     title: 'svelte的$state在React中的基础实现',
     metaDescription: 'The Basic Implementation of $state of svelte in React',
     ogTitle: 'The Basic Implementation of $state of svelte in React',
-    ogUrl: 'https://blog.hiou.top/dollar-state',
+    ogUrl: 'https://blog.cybernerve.cn/dollar-state',
     ogDescription: 'The Basic Implementation of $state of svelte in React',
   },
   '/dollar-effect': {
     title: 'svelte的$effect',
     metaDescription: 'The Basic Implementation of $effect of svelte in React',
     ogTitle: 'The Basic Implementation of $effect of svelte in React',
-    ogUrl: 'https://blog.hiou.top/dollar-effect',
+    ogUrl: 'https://blog.cybernerve.cn/dollar-effect',
     ogDescription: 'The Basic Implementation of $effect of svelte in React',
   },
   '/dollar-derived': {
     title: 'svelte的$derived',
     metaDescription: 'The Basic Implementation of $derived of svelte in React',
     ogTitle: 'The Basic Implementation of $derived of svelte in React',
-    ogUrl: 'https://blog.hiou.top/dollar-derived',
+    ogUrl: 'https://blog.cybernerve.cn/dollar-derived',
     ogDescription: 'The Basic Implementation of $derived of svelte in React',
   },
   '/svelte-checkversion': {
     title: 'Svelte的版本检查更新机制',
     metaDescription: 'Svelte\'s version checking and updating mechanism',
     ogTitle: 'Svelte\'s version checking and updating mechanism',
-    ogUrl: 'https://blog.hiou.top/svelte-checkversion',
+    ogUrl: 'https://blog.cybernerve.cn/svelte-checkversion',
     ogDescription: 'Svelte\'s version checking and updating mechanism',
   },
   '/svelte-base-render': {
     title: 'Svelte基础渲染流程',
     metaDescription: 'Svelte basic rendering process',
     ogTitle: 'Svelte basic rendering process',
-    ogUrl: 'https://blog.hiou.top/svelte-checkversion',
+    ogUrl: 'https://blog.cybernerve.cn/svelte-checkversion',
     ogDescription: 'Svelte basic rendering process',
   },
   '/svelte-code-effect': {
     title: 'SVELTE源码分析：如何创建一个effect',
     metaDescription: 'SVELTE source code analysis: how to create an effect',
     ogTitle: 'SVELTE source code analysis: how to create an effect',
-    ogUrl: 'https://blog.hiou.top/svelte-code-effect',
+    ogUrl: 'https://blog.cybernerve.cn/svelte-code-effect',
     ogDescription: 'SVELTE source code analysis: how to create an effect',
   },
   '/svelte-code-array': {
     title: 'SVELTE源码分析：数组渲染及DIFF算法',
     metaDescription: 'SVELTE source code analysis: array rendering and DIFF algorithm',
     ogTitle: 'SVELTE source code analysis: array rendering and DIFF algorithm',
-    ogUrl: 'https://blog.hiou.top/svelte-code-array',
+    ogUrl: 'https://blog.cybernerve.cn/svelte-code-array',
     ogDescription: 'SVELTE source code analysis: array rendering and DIFF algorithm',
   },
 }
@@ -281,14 +281,14 @@ export async function render(url: string, data: any = null, opts: { manifest?: M
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" type="image/png" sizes="32x32" href="/logoz-32.png" />
-    <link rel="canonical href="${headMeta.ogUrl}" />
+    <link rel="canonical" href="${headMeta.ogUrl}" />
     <meta name="description" content="${headMeta.metaDescription}">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://blog.hiou.top/logoz-32.png">
+    <meta property="og:image" content="https://blog.cybernerve.cn/logoz-32.png">
     <meta property="og:title" content="${headMeta.ogTitle}">
     <meta property="og:url" content="${headMeta.ogUrl}">
     <meta property="og:description" content="${headMeta.ogDescription}">
-    <meta property="og:site_name" content="hiou blog!">
+    <meta property="og:site_name" content="C-Nerve Blog">
     ${retryTagRequestScript}
     ${preFonts}
     ${googleFontResourceTags}

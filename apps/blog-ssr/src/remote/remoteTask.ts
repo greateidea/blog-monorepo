@@ -1,14 +1,5 @@
 import remote from ".";
-import { proxyUrl, proxyWUrl } from "../utils";
-
-export const saveAccessInfo = () => {
-    return remote.post(proxyUrl('/access/save'), { url: window.location.pathname })
-        .catch((reason: any) => {
-            if (import.meta.env.DEV) {
-                console.log('[remote /access/save blog error]: ', reason);
-            }
-        });
-}
+import { proxyWUrl } from "../utils";
 
 export const saveWAccessInfo = (pageId: string) => {
     return remote.get(proxyWUrl(`/w/access/save/${pageId}`))
@@ -36,10 +27,3 @@ export const givemelike = (pageId: string) => {
             }
         });
 }
-
-// export const getBlog = (code: string) => {
-//     return remote.get(proxyUrl('/blog/info'), { params: { code } })
-//         .catch((reason: any) => {
-//             console.log('[remote get blog error]: ', reason);
-//         });
-// }

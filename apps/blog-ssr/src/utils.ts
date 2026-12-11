@@ -156,18 +156,12 @@ export const elementScrollIntoViewByOffset = (element: Element) => {
   // })
 }
 
-const REMOTE_PREFIX = import.meta.env.VITE_PROXY_REMOTE_PREFIX;
 const WREMOTE_PREFIX = import.meta.env.VITE_PROXY_WREMOTE_PREFIX;
 const isPro = !import.meta.env.DEV;
 
-export const proxyUrl = (url: string, prefix?: string) => {
-  const pre = prefix || REMOTE_PREFIX;
-  return isPro ? `//api.hiou.top${url}` : `${pre}${url}`;
-}
-
 export const proxyWUrl = (url: string, prefix?: string) => {
   const pre = prefix || WREMOTE_PREFIX;
-  return isPro ? `//blog.hiou.top${url}` : `${pre}${url}`;
+  return isPro ? url : `${pre}${url}`;
 }
 
 
