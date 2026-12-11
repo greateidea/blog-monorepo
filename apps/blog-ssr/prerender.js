@@ -23,7 +23,7 @@ function pathToFileURL(p) { const resolved = path.resolve(p); return new URL(`fi
 
 // 将 URL 映射到输出目录与文件（/ -> dist/client/index.html, /blog/slug -> dist/client/blog/slug/index.html）
 function urlToOut(url) {
-  const u = new URL(url, 'http://hiou.top')
+  const u = new URL(url, 'http://localhost')
   const pathname = u.pathname.endsWith('/') && u.pathname !== '/' ? u.pathname.slice(0, -1) : u.pathname
   const outDir = pathname === '/' ? clientDist : path.join(clientDist, pathname.replace(/^\//,'')) // remove leading slash
   const outFile = path.join(outDir, 'index.html')

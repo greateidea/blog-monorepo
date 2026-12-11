@@ -1,3 +1,3 @@
-https://blog.hiou.top
+https://blog.cybernerve.cn
 
-https://blog.hiou.top/dollar-state
+https://blog.cybernerve.cn/dollar-state
