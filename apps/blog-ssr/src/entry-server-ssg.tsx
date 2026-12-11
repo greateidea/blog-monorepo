@@ -228,7 +228,10 @@ export async function render(url: string, data: any = null, opts: { manifest?: M
   const lxgwwenkaiFontUrl = 'https://cdn.jsdelivr.net/npm/@callmebill/lxgw-wenkai-web@latest/lxgwwenkai-regular/result.css'
   const retryTagRequestScript = `<script>
   ${serializeScript(retryTagRequest, [
-    'https://cdn.jsdelivr.net',
+    // ⚠️ 这里必须是裸主机名（host[:port]），不能带 https://：
+    // retryTagRequest 内部直接赋值 url.host，而 URL.host 只接受主机名，
+    // 传 'https://cdn.jsdelivr.net' 会被解析成 'https://https/...' 的坏地址。
+    'fastly.jsdelivr.net',
   ], {
     yieldPaint: false,
     includeTagNames: ['LINK'],
