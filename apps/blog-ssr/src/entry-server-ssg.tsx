@@ -225,13 +225,20 @@ export async function render(url: string, data: any = null, opts: { manifest?: M
 
   // 2) build initial data injection
   const initialDataScript = data ? `<script>window.__INITIAL_DATA__ = ${safeJsonForHtml(data)}</script>` : ''
+  const lxgwwenkaiFontUrl = 'https://cdn.jsdelivr.net/npm/@callmebill/lxgw-wenkai-web@latest/lxgwwenkai-regular/result.css'
   const retryTagRequestScript = `<script>
   ${serializeScript(retryTagRequest, [
     'https://cdn.jsdelivr.net',
   ], {
     yieldPaint: false,
     includeTagNames: ['LINK'],
-    include: ['https://cdn.jsdelivr.net/npm/@callmebill/lxgw-wenkai-web@latest/lxgwwenkai-regular/result.css'],
+    includePaths: [lxgwwenkaiFontUrl],
+    // filter 必须真正判断「是不是要重试的那个资源」：
+    // 只放行指向霞鹜文楷 result.css 的 LINK 失败事件。
+    filter: (e: Event) => {
+      const target = e.target as HTMLLinkElement
+      return target?.tagName === 'LINK' && !!target.href && target.href.includes('/lxgwwenkai-regular/result.css')
+    },
   })}
   </script>`
 
@@ -242,7 +249,7 @@ export async function render(url: string, data: any = null, opts: { manifest?: M
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Serif+SC:wght@200..900&display=swap" rel="stylesheet" onload="this.onload=null;this.rel='stylesheet'">
   `
-  const lxgwwenkaiFontTag = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@callmebill/lxgw-wenkai-web@latest/lxgwwenkai-regular/result.css" />'
+  const lxgwwenkaiFontTag = `<link rel="stylesheet" href="${lxgwwenkaiFontUrl}" />`
   // try {
   //   const { found = [], cleaned } = extractLinksAndClean(appHtml);
 
