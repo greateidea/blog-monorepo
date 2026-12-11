@@ -17,7 +17,12 @@
   bottom: 54px;
   right: 0;
   width: 360px;
-  height: 480px;
+  /*
+   * 视口够高时保持 480px；视口矮时按可用高度收缩，保证面板顶边不出屏。
+   * 144px = wrapper 的 bottom(90px) + panel 的 bottom(54px) 的上下预留。
+   */
+  height: min(480px, calc(100dvh - 144px));
+  max-height: calc(100dvh - 144px);
   background: #0a0a0a;
   border-radius: 16px;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
