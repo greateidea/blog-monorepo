@@ -5,6 +5,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>C-Nerve | Technical Insights</title>
+  <!-- 首页 canonical / og 标签：与 blog-ssr 子页面（entry-server-ssg.tsx）保持一致。
+       collect-dist.mjs 会让 apps/blog-index/dist/index.html 覆盖 blog-ssr 的 index.html，
+       所以首页的 head 标签必须写在这里才会出现在线上产物里。 -->
+  <link rel="canonical" href="https://blog.cybernerve.cn/" />
+  <meta name="description" content="The intersection of design systems, frontend architecture, and generative intuition." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="C-Nerve Blog" />
+  <meta property="og:title" content="C-Nerve | Technical Insights" />
+  <meta property="og:description" content="The intersection of design systems, frontend architecture, and generative intuition." />
+  <meta property="og:url" content="https://blog.cybernerve.cn/" />
+  <meta property="og:image" content="https://blog.cybernerve.cn/logoz-32.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" sizes="32x32" href="/logoz-32.png" />
   <!-- <script src="https://cdn.tailwindcss.com"></script> -->
   <!-- <script>
