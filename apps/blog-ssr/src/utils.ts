@@ -90,9 +90,9 @@ export const getSafeHtmlFromDelta = (delta: any) => {
   return getSafeDOM(html)
 }
 
-export const debounce = (fn: (args: any[]) => void, delay = 200) => {
+export const debounce = (fn: (this: unknown, ...args: any[]) => void, delay = 200) => {
   let timer: any = undefined
-  return function (...args: any[]) {
+  return function (this: unknown, ...args: any[]) {
     clearTimeout(timer)
     timer = setTimeout(() => {
       fn.apply(this, args)
@@ -100,9 +100,9 @@ export const debounce = (fn: (args: any[]) => void, delay = 200) => {
   }
 }
 
-export const throttle = (fn: (args: any[]) => void, delay = 200) => {
+export const throttle = (fn: (this: unknown, ...args: any[]) => void, delay = 200) => {
   let lastTime = 0
-  return function (...args: any[]) {
+  return function (this: unknown, ...args: any[]) {
     const now = Date.now()
     if (!lastTime) {
       fn.apply(this, args)
@@ -182,7 +182,6 @@ export const preLoadAssets = (src: string) => {
   link.href = src
   link.as = 'script'
   link.fetchPriority='low'
-  link.importance = 'low'
   head?.appendChild(link)
 }
 

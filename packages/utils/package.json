@@ -16,6 +16,7 @@
   "scripts": {
     "build:prod": "tsc && vite build",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives",
+    "check-types": "tsc --noEmit -p tsconfig.json",
     "lint:fix": "eslint src --ext ts,tsx --fix",
     "test": "vitest run --passWithNoTests"
   },

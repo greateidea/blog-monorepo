@@ -9,8 +9,12 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "types": [
-      "vitest/globals", "@testing-library/jest-dom"
+      "node", "vitest/globals", "@testing-library/jest-dom"
     ],
+    "paths": {
+      "@blog/ui-lib": ["../../packages/ui-lib/src/index.ts"],
+      "@blog/utils": ["../../packages/utils/src/index.ts"]
+    },
   },
   "include": ["src"],
   // 当你运行 tsc --build 时，能顺便检查一下 vite.config.ts 有没有类型错误
