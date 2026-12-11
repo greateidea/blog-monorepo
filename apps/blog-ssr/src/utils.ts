@@ -156,7 +156,6 @@ export const elementScrollIntoViewByOffset = (element: Element) => {
   // })
 }
 
-const REMOTE_PREFIX = import.meta.env.VITE_PROXY_REMOTE_PREFIX;
 const WREMOTE_PREFIX = import.meta.env.VITE_PROXY_WREMOTE_PREFIX;
 const isPro = !import.meta.env.DEV;
 
