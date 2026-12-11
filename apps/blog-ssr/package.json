@@ -17,7 +17,8 @@
     "build:prod": "npm run build:clientSSG && npm run build:serverSSG && npm run prerender",
     "preview": "cross-env NODE_ENV=production node server-ssg",
     "test": "vitest run --passWithNoTests",
-    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives"
+    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives",
+    "check-types": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@blog/ui-lib": "workspace:^",

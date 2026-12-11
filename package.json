@@ -16,6 +16,7 @@
         "dev:index": "turbo run dev --filter @blog/SpringCatTech-blog",
         "dev:blog": "turbo run dev --filter @blog/blog-ssr",
         "lint": "turbo run lint",
+        "check": "turbo run lint check-types",
         "format": "prettier --write \"**/*.{ts,tsx,md}\"",
         "prepare": "husky install",
         "clean": "rm -rf node_modules **/*/node_modules",

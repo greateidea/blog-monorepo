@@ -48,6 +48,7 @@ const $state = (value: any) => {
 // const $contextState = (value: any) => () => useTodoStore(createStore(value))
 
 // export const CountHook = $contextState({ value: { value: 0 } })
-export const CountHook = () => {}
+type CountState = { value: { value: number } }
+export const CountHook = (): CountState => $state({ value: { value: 0 } })
 
 export default $state

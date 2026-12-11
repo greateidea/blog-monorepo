@@ -1,4 +1,25 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-npx lint-staged
+set -e
+
+# 1) 只针对暂存文件跑各包相关测试（保留原有行为）
+echo "▶ [1/3] lint-staged: 对暂存文件运行相关测试"
+npx lint-staged || {
+  echo "✗ lint-staged 未通过，见上面测试输出；修好后重新 git add && git commit"
+  exit 1
+}
+
+# 2) 全仓库 lint（与 CI 的 Lint & Typecheck 步骤一致）
+echo "▶ [2/3] lint: turbo run lint"
+pnpm -w run lint || {
+  echo "✗ lint 未通过，见上面 eslint 输出；修好后重新 git add && git commit"
+  exit 1
+}
+
+# 3) 全仓库类型检查（与 CI 的 Lint & Typecheck 步骤一致）
+echo "▶ [3/3] check-types: turbo run check-types"
+pnpm -w turbo run check-types || {
+  echo "✗ check-types 未通过，见上面类型检查输出；修好后重新 git add && git commit"
+  exit 1
+}

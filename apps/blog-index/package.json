@@ -8,7 +8,8 @@
     "build:prod": "vite build",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives"
+    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives",
+    "check-types": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@blog/ui-lib": "workspace:^",

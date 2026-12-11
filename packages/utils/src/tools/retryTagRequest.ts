@@ -1,6 +1,14 @@
+type RetryTagRequestOptions = {
+    onFailed: () => void
+    yieldPaint: boolean
+    includeTagNames: string[]
+    includePaths: string[]
+    filter: (e: Event) => boolean
+}
+
 export function retryTagRequest(
-    retryDomains = [],
-    options = {
+    retryDomains: string[] = [],
+    options: RetryTagRequestOptions = {
         onFailed: () => { },
         yieldPaint: false,
         includeTagNames: [],
@@ -10,22 +18,24 @@ export function retryTagRequest(
 ) {
     if (!retryDomains?.length) { return }
 
-    const retryPathToIndex = {}
+    const retryPathToIndex: Record<string, number> = {}
     const { onFailed, yieldPaint, includeTagNames, filter, includePaths } = options
 
-    function retryNocorsRequest(e) {
-        if (!e) return
+    function retryNocorsRequest(e: Event) {
+        if (!e || !e.target) return
+
+        const target = e.target as HTMLScriptElement
 
         try {
-            if (!includeTagNames.includes(e.target.tagName) ||
+            if (!includeTagNames.includes(target.tagName) ||
                 !filter(e) ||
-                !includePaths.includes(e.target.src) ||
+                !includePaths.includes(target.src) ||
                 e instanceof ErrorEvent
             ) {
                 return
             }
 
-            const url = new URL(e.target.src)
+            const url = new URL(target.src)
             const path = url.pathname
 
             if (!retryPathToIndex[path]) {
@@ -35,13 +45,12 @@ export function retryTagRequest(
             const retryDomain = retryDomains[retryPathToIndex[path]]
             url.host = retryDomain
             if (retryDomain) {
+                const scriptElem = document.createElement('script')
+                scriptElem.src = url.toString()
                 if (yieldPaint) {
-                    const scripthtmlString = `\<script src='${url.toString()}'>\<\/script>`
-                    document.write(scripthtmlString)
+                    document.head.appendChild(scriptElem)
                 } else {
-                    const scriptElem = document.createElement('script')
-                    scriptElem.src = url.toString()
-                    document.body.insertBefore(scriptElem, e.target)
+                    document.body.insertBefore(scriptElem, target)
                 }
                 retryPathToIndex[path]++
             } else {
