@@ -1,5 +1,12 @@
 # @blog/blog-ssr
 
+## 0.3.1
+
+### Patch Changes
+
+- 9ae7df9: 补记：域名迁到 blog.cybernerve.cn（该改动此前已合并但漏了 changeset，这里补上避免 changelog 遗漏）
+- 9ae7df9: 发布构建兜底：增量过滤结果为空时改为全量构建，collect-dist 增加空产物闸，并把 changeset 发布流程写入 AGENTS.md
+
 ## 0.3.0
 
 ### Minor Changes
