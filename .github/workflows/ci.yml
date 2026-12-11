@@ -53,8 +53,7 @@ jobs:
         # run: pnpm -w turbo run test --since=origin/main
 
       - name: Lint & Typecheck
-        run: pnpm -w run lint && pnpm -w turbo run check-types
-        # run: pnpm -w turbo run lint && pnpm -w turbo run check-types
+        run: pnpm -w run check
 
       # - name: Upload artifacts (optional)
       #   if: ${{ github.ref == 'refs/heads/main' }}
