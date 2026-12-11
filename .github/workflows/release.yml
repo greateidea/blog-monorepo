@@ -241,11 +241,18 @@ jobs:
           git push origin "$TAG_NAME"
           echo "✅ Git tag (immutable pointer) created and pushed: $TAG_NAME"
 
+      # 为什么不是直接 `pnpm -w run build:changed`：
+      # build:changed 等价于 turbo run build:prod --filter='...[origin/main]'。
+      # 当检出的就是 origin/main 本身（手动 workflow_dispatch），或刚合并完
+      # changeset 发布 PR、工作区与 origin/main 完全一致时，该过滤会挑出 0 个包，
+      # dist/ 变成空目录，wrangler 仍会把它发布出去（线上全站 404）。
+      # scripts/build-for-release.mjs 会先探测增量范围：有改动走增量（保留 CI 效率），
+      # 为空则兜底全量构建，并在构建后校验 dist/ 非空。
       - name: Build Project
         run: |
           echo "🔧 代码来源: ${{ steps.determine-ref.outputs.ref }}"
           echo "🚀 目标环境: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target_env || 'production' }}"
-          pnpm -w run build:changed
+          node scripts/build-for-release.mjs
       
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
