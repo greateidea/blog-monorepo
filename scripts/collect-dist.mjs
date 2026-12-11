@@ -43,7 +43,39 @@ async function run() {
     }
   }
 
+  // 3. 【部署前闸门】统计 dist/ 里的文件数并确认有 HTML 产物。
+  // 只 console.warn 跳过不存在的源目录，会让「一个都没拷贝」也顺利走到
+  // `wrangler pages deploy dist/`，把线上站点发成空目录（全站 404）。
+  // 所以这里必须硬失败：产物为空或没有任何 .html 时直接退出 1。
+  const files = await listFiles(targetDir);
+  const htmlFiles = files.filter(file => file.endsWith('.html'));
+
+  if (files.length === 0 || htmlFiles.length === 0) {
+    console.error(
+      `❌ 产物为空，拒绝部署，否则会把线上站点发成 404（dist: ${targetDir}，文件数 ${files.length}，HTML 数 ${htmlFiles.length}）`
+    );
+    process.exit(1);
+  }
+
+  console.log(`✅ 产物校验通过：dist 共 ${files.length} 个文件，其中 ${htmlFiles.length} 个 HTML`);
   console.log('🎉 所有产物归拢完毕！');
+}
+
+// 递归列出目录下所有文件的绝对路径（不依赖较新 Node 的 recursive readdir）
+async function listFiles(dir) {
+  const result = [];
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      result.push(...(await listFiles(fullPath)));
+    } else {
+      result.push(fullPath);
+    }
+  }
+
+  return result;
 }
 
 run().catch(err => {

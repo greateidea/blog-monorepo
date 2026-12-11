@@ -227,6 +227,41 @@ src/
 
 ### Git Workflow
 
-- Use Changesets for versioning: `pnpm changeset`
 - Commit messages should be descriptive
-- Pre-commit hooks via Husky and lint-staged are enabled
+
+#### Changesets（每次改动都必须带）
+
+- **每个改动到 `main` 的 PR 都必须包含一个 changeset**：在仓库根运行 `pnpm changeset`，
+  选择受影响的包（例如 `@blog/SpringCatTech-blog`、`@blog/blog-ssr`），选择 `patch`/`minor`，
+  生成 `.changeset/<name>.md` 并随 PR 一起提交。只改根目录脚本 / CI / 文档也照样要带，
+  包按实际受影响的发布物填写。
+- 为什么必须带（root cause）：`.github/workflows/release.yml` 的 `release` job 用
+  `changesets/action` 生成版本 PR。当仓库里没有任何 `.changeset/*.md` 时，它只会打印
+  `No changesets found.`，**不会**创建 `chore: version updates` PR；于是没有可合并的发布 PR，
+  后续的 `detect-merged-changeset-pr` → `deploy` 就不会启动，站点不会更新。
+  PR #26（域名迁移）就是这样合并后没有触发部署的。
+
+#### 发布流程（两步）
+
+1. 功能 PR（**含 changeset**）合进 `main` → `release` job 运行，拉起 `chore: version updates` PR。
+2. 合并该 PR（作者必须是 `github-actions[bot]`，`detect-merged-changeset-pr` 据此识别）→
+   `deploy` job 运行：构建后发布到 Cloudflare Pages 项目 `hiblog`，
+   同时创建 `release/<version>` 分支与 tag，并生成 GitHub Release。
+
+发布构建步骤调用 `scripts/build-for-release.mjs`，而不是直接 `build:changed`：
+有真实改动走增量构建；增量过滤为空（例如检出的就是 `main`，或刚合并完发布 PR）时
+兜底全量构建，避免把空的 `dist/` 发到线上。`scripts/collect-dist.mjs` 在归拢产物后
+还会校验 `dist/` 里至少有一个 `.html`，为空则 `exit 1` 拒绝部署。
+
+#### 紧急绕过 changeset
+
+确需紧急发布时，可用 `workflow_dispatch` 手动触发 `Release` workflow：
+`source_type=branch:main`、`validation_level=full`。这条路径不需要 changeset，
+但会走上面的兜底全量构建（增量过滤为空时）。正常发布请走两步流程，不要用手动触发代替。
+
+#### 本地钩子
+
+- Pre-commit hooks via Husky and lint-staged are enabled.
+- `.husky/pre-commit` 会依次运行：lint-staged（对暂存文件跑相关测试）、
+  `pnpm -w run lint`、`pnpm -w turbo run check-types`。三项任一失败都会阻止提交，
+  修好后重新 `git add && git commit`；不要用 `--no-verify` 跳过。
