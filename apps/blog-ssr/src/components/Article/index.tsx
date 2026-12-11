@@ -12,6 +12,16 @@ import ChatWidget from "../ChatWidget";
 // import Tip from '../Tip'
 import style from "./article.module.css";
 
+// 站点根地址：canonical / og:url 必须是带尾斜杠的绝对地址，
+// 与 Cloudflare Pages 目录路由最终停留的 URL 保持一致。
+export const ARTICLE_ORIGIN = import.meta.env.DEV
+  ? "http://localhost:5173"
+  : "https://blog.cybernerve.cn";
+export const articleAbsoluteUrl = (code: string) => `${ARTICLE_ORIGIN}/${code}/`;
+
+// 把 pathname 归一成文章 code（去掉首尾斜杠），与路由/数据文件 key 对齐
+export const toArticleCode = (pathname: string) => pathname.replace(/^\/+|\/+$/g, "");
+
 // ADD:
 export const sideBarData = [
   {
@@ -21,8 +31,7 @@ export const sideBarData = [
     dateStr: "MAY 9, 2025",
     ogDescription: "Podman is a container management tool",
     ogTitle: "What is podman",
-    ogUrl: import.meta.env.DEV ? "http://localhost:5173/podman" : "https://blog.cybernerve.cn/podman",
-    href: "/podman",
+    href: "/podman/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 96.9%, transparent 100%)" },
     headerDes: ["The sky was clear.", "&amp; the sun was shining.", "MAY 9, 2025"],
   },
@@ -33,10 +42,7 @@ export const sideBarData = [
     ogDescription: "Start the Podman container with the command",
     metaDescription: "Start the Podman container with the command",
     ogTitle: "Start The Podman Container",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/podman-start"
-      : "https://blog.cybernerve.cn/podman-start",
-    href: "/podman-start",
+    href: "/podman-start/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.9%, transparent 100%)" },
     headerDes: [
       "The weather is getting cooler.",
@@ -51,10 +57,7 @@ export const sideBarData = [
     ogDescription: "Service persistence of podman",
     metaDescription: "Service persistence of podman",
     ogTitle: "Service persistence of podman",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/podman-persistence"
-      : "https://blog.cybernerve.cn/podman-persistence",
-    href: "/podman-persistence",
+    href: "/podman-persistence/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.6%, transparent 100%)" },
     headerDes: [
       "The heater is turned on.",
@@ -69,8 +72,7 @@ export const sideBarData = [
     ogDescription: "Optimization analysis of Vite document official website",
     metaDescription: "Optimization analysis of Vite document official website",
     ogTitle: "Optimization analysis of Vite document official website",
-    ogUrl: import.meta.env.DEV ? "http://localhost:5173/vite-op" : "https://blog.cybernerve.cn/vite-op",
-    href: "/vite-op",
+    href: "/vite-po/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.1%, transparent 100%)" },
     headerDes: ["Suitable temperature.", "&amp; The food is delicious.", "November 10, 2025"],
   },
@@ -81,10 +83,7 @@ export const sideBarData = [
     ogDescription: "The Basic Implementation of $state of svelte in React",
     metaDescription: "The Basic Implementation of $state of svelte in React",
     ogTitle: "The Basic Implementation of $state of svelte in React",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/dollar-state"
-      : "https://blog.cybernerve.cn/dollar-state",
-    href: "/dollar-state",
+    href: "/dollar-state/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.1%, transparent 100%)" },
     headerDes: ["Warm coffee.", "&amp; The cat flipping its belly.", "November 14, 2025"],
   },
@@ -95,10 +94,7 @@ export const sideBarData = [
     ogDescription: "The Basic Implementation of $effect of svelte in React",
     metaDescription: "The Basic Implementation of $effect of svelte in React",
     ogTitle: "The Basic Implementation of $effect of svelte in React",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/dollar-effect"
-      : "https://blog.cybernerve.cn/dollar-effect",
-    href: "/dollar-effect",
+    href: "/dollar-effect/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.1%, transparent 100%)" },
     headerDes: [
       "The setting sun shines golden light.",
@@ -113,10 +109,7 @@ export const sideBarData = [
     ogDescription: "The Basic Implementation of $derived of svelte in React",
     metaDescription: "The Basic Implementation of $derived of svelte in React",
     ogTitle: "The Basic Implementation of $derived of svelte in React",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/dollar-derived"
-      : "https://blog.cybernerve.cn/dollar-derived",
-    href: "/dollar-derived",
+    href: "/dollar-derived/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "People lie on the lawn in the sun.",
@@ -131,10 +124,7 @@ export const sideBarData = [
     ogDescription: "Svelte's version checking and updating mechanism",
     metaDescription: "Svelte's version checking and updating mechanism",
     ogTitle: "Svelte's version checking and updating mechanism",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/svelte-checkversion"
-      : "https://blog.cybernerve.cn/svelte-checkversion",
-    href: "/svelte-checkversion",
+    href: "/svelte-checkversion/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -149,10 +139,7 @@ export const sideBarData = [
     ogDescription: "Svelte basic rendering process",
     metaDescription: "Svelte basic rendering process",
     ogTitle: "Svelte basic rendering process",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/svelte-base-render"
-      : "https://blog.cybernerve.cn/svelte-base-render",
-    href: "/svelte-base-render",
+    href: "/svelte-base-render/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -167,10 +154,7 @@ export const sideBarData = [
     ogDescription: "SVELTE source code analysis: how to create an effect",
     metaDescription: "SVELTE source code analysis: how to create an effect",
     ogTitle: "SVELTE source code analysis: how to create an effect",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/svelte-code-effect"
-      : "https://blog.cybernerve.cn/svelte-code-effect",
-    href: "/svelte-code-effect",
+    href: "/svelte-code-effect/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 98.8%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -185,10 +169,7 @@ export const sideBarData = [
     ogDescription: "SVELTE source code analysis: array rendering and DIFF algorithm",
     metaDescription: "SVELTE source code analysis: array rendering and DIFF algorithm",
     ogTitle: "SVELTE source code analysis: array rendering and DIFF algorithm",
-    ogUrl: import.meta.env.DEV
-      ? "http://localhost:5173/svelte-code-array"
-      : "https://blog.cybernerve.cn/svelte-code-array",
-    href: "/svelte-code-array",
+    href: "/svelte-code-array/",
     containerStyle: { maskImage: "linear-gradient(to bottom, black 99.5%, transparent 100%)" },
     headerDes: [
       "The winter in the south is not so cold.",
@@ -207,7 +188,7 @@ const Article: React.FC<{ htmlString?: string }> = ({ htmlString }) => {
   // const safeHtmlString = !!htmlString ? getSafeDOM(htmlString) : ''
   const { articleInfos, dispatch } = useAppContext();
   const { pathname } = useLocation();
-  const code = pathname.slice(1) || "podman";
+  const code = toArticleCode(pathname) || "podman";
   const html = htmlString || articleInfos?.[code]?.html;
   const navigate = useNavigate();
   const {
@@ -225,17 +206,20 @@ const Article: React.FC<{ htmlString?: string }> = ({ htmlString }) => {
 
   useEffect(() => {
     // console.log("[pathname]: ", pathname)
-    const active = pathname.slice(1);
+    // /podman-start/ 与 /podman-start 视为同一篇文章；根路径仍渲染 podman
+    const active = toArticleCode(pathname);
     const currentSideBarData = sideBarData.find((v) => v.code === (active || "podman"));
-    // 切换路由修改head
+    // canonical / og:url 必须等于浏览器最终停留的 URL（带尾斜杠的绝对地址）
+    const canonicalUrl = active ? articleAbsoluteUrl(active) : `${ARTICLE_ORIGIN}/`;
+    // 切换路由修改 head
     currentSideBarData &&
       updateHeadMeta({
         title: currentSideBarData?.des || "",
-        canonical: currentSideBarData?.href || "",
+        canonical: canonicalUrl,
         ogDescription: currentSideBarData?.ogDescription || "",
         metaDescription: currentSideBarData?.metaDescription || "",
         ogTitle: currentSideBarData?.ogTitle || "",
-        ogUrl: currentSideBarData?.ogUrl || "",
+        ogUrl: canonicalUrl,
       });
   }, [pathname]);
 

@@ -1,5 +1,6 @@
 // src/entry-client.tsx
-import './normalizeTrailingSlash'
+// 注意：不要在客户端移除尾斜杠。Cloudflare Pages 的目录路由（/slug -> /slug/）是最终 URL，
+// 客户端改写会让地址栏与 canonical 不一致。
 import { hydrateRoot, createRoot } from 'react-dom/client'
 import { useEffect } from 'react'
 // import { BrowserRouter } from 'react-router-dom'

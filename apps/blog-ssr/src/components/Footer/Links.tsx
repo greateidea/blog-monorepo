@@ -82,7 +82,8 @@ const Links: React.FC<{ links: { des: string, link: string, code: string, date: 
                                     //     preventScrollReset: true,
                                     //     viewTransition: true
                                     // })
-                                    navigate(`/${code}`, {
+                                    // 站内路由统一带尾斜杠，避免落到 Cloudflare Pages 的 308 重定向
+                                    navigate(`/${code}/`, {
                                         preventScrollReset: true,
                                         viewTransition: true
                                     })

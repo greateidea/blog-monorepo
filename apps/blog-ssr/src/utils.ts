@@ -56,7 +56,7 @@ export const updateHeadMeta:UpdateHeadMetaType = ({
   }
 
   if (ogUrl)  {
-    const ogUrlLink = document.querySelector('meta[property="url"]');
+    const ogUrlLink = document.querySelector('meta[property="og:url"]');
     ogUrlLink && ogUrlLink.setAttribute('content', ogUrl);
   }
 
