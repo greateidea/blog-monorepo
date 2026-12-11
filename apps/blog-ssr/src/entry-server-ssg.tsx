@@ -288,7 +288,7 @@ export async function render(url: string, data: any = null, opts: { manifest?: M
     <meta property="og:title" content="${headMeta.ogTitle}">
     <meta property="og:url" content="${headMeta.ogUrl}">
     <meta property="og:description" content="${headMeta.ogDescription}">
-    <meta property="og:site_name" content="hiou blog!">
+    <meta property="og:site_name" content="C-Nerve Blog">
     ${retryTagRequestScript}
     ${preFonts}
     ${googleFontResourceTags}
